@@ -11,6 +11,8 @@ import { SummitModalComponent } from '../summit-modal/summit-modal.component';
 import { Summit } from '../models/ISummit';
 import 'leaflet-control-geocoder/dist/Control.Geocoder.js';
 import { Adresse } from '../models/IAdresse';
+import { Title } from '@angular/platform-browser';
+import { TitleService } from '../services/title/title.service';
 
 /**
  * Composant de la page d'accueil qui contient notamment
@@ -81,16 +83,17 @@ export class HomePage implements OnInit {
 
   constructor(
     protected utilsService: UtilsService,
-    private router: Router,
     private summitService: SummitService,
-    private modalCtrl: ModalController
+    private modalCtrl: ModalController,
+    protected titleService: TitleService
   ) {}
 
   /**
    * Initialisation avec récupération du titre de la page
    */
   ngOnInit(): void {
-    this.title = this.utilsService.getTitleFromUrl(this.router.url);
+    // this.title = this.titleService.getTitle();
+    // console.log(this.titleService.getTitle());
   }
 
   /**
@@ -165,8 +168,10 @@ export class HomePage implements OnInit {
     modal.present();
   }
 
-  //Ajoute un marqueur pour tous les sommets de l'application et
-  //ajoute un listener sur chaque marqueur pour ouvrir un ion-modal
+    /**
+     * Ajoute un marqueur pour tous les sommets de l'application et
+     * ajoute un listener sur chaque marqueur pour ouvrir un ion-modal
+     */
     addMarkers(){
       let summitMarkers : Marker[] = [];
       this.summitService.summitList$.value.forEach((s) => {

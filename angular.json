@@ -64,6 +64,20 @@
               "sourceMap": true,
               "namedChunks": true
             },
+            "emulator": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "sourceMap": true,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "namedChunks": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.emulator.ts"
+                }
+              ]
+            },
             "ci": {
               "progress": false
             }
@@ -78,6 +92,9 @@
             },
             "development": {
               "buildTarget": "app:build:development"
+            },
+            "emulator": {
+              "buildTarget": "app:build:emulator"
             },
             "ci": {
               "progress": false

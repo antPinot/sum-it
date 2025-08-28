@@ -8,8 +8,8 @@
     <ion-content>
       <ion-list>
         <ion-menu-toggle>
-          <ion-item *ngFor="let route of allRoutes" routerDirection="root" [routerLink]="route.url">
-            <ion-icon [name]="route.icon"></ion-icon>
+          <ion-item *ngFor="let route of allRoutes" routerDirection="root" [routerLink]="route.path">
+            <ion-icon *ngIf="route.data?.['icon']" [name]="route.data?.['icon']"></ion-icon>
             <ion-label>{{route.title}}</ion-label>
           </ion-item>
         </ion-menu-toggle>

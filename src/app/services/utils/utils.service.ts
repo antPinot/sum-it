@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Route, Router, Routes } from '@angular/router';
 import {
   Feature,
   FeatureCollection,
@@ -20,29 +21,6 @@ import { Summit } from 'src/app/models/ISummit';
 })
 export class UtilsService {
 
-  /** Routes de navigation de l'application */
-  private allRoutes = [
-    {
-      title: 'Accueil',
-      url: '/home',
-      icon: 'home-outline' },
-    {
-      title: 'Liste des sommets',
-      url: '/summitlist',
-      icon: 'triangle-outline',
-    },
-    {
-      title: 'Favoris',
-      url: '/favorites',
-      icon: 'heart-outline'
-    },
-    {
-      title: 'Mon Compte',
-      url: '/profile',
-      icon: 'person-outline'
-    },
-  ];
-
   /** URL de base de requêtage de l'API Photon pour l'autocomplétion*/
   private photonBaseUrl = 'https://photon.komoot.io/api/';
 
@@ -55,14 +33,19 @@ export class UtilsService {
     coordinates: [],
   });
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private router:Router) {}
 
   /**
    * Récupère toutes les routes de l'application
    * @returns Tableau de routes
    */
-  getAllRoutes() {
-    return this.allRoutes;
+  getAllRoutes(): Route[] {
+    console.log(this.router.config)
+    return this.router.config;
+  }
+
+  getAllRoutesForMenu(): Routes {
+    return this.getAllRoutes().filter((r) => r.path !== '' && r.path !== 'auth')
   }
 
   /***
@@ -70,12 +53,12 @@ export class UtilsService {
    * @param url route active
    * @returns Titre associé
    */
-  getTitleFromUrl(url: string): string {
-    return this.allRoutes
-      .filter((r) => r.url.includes(url))
-      .map((r) => r.title)
-      .reduce((t) => t);
-  }
+  // getTitleFromUrl(url: string): string {
+  //   return this.allRoutes
+  //     .filter((r) => r.url.includes(url))
+  //     .map((r) => r.title)
+  //     .reduce((t) => t);
+  // }
 
   /**
    * Méthode pour l'autocomplétion

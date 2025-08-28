@@ -11,8 +11,12 @@ import { catchError, Observable, of, throwError } from 'rxjs';
 @Injectable()
 export class WikipediaInterceptor implements HttpInterceptor {
 
-  constructor() {}
-
+  /**
+   *
+   * @param request
+   * @param next
+   * @returns
+   */
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     if (request.url.includes("wikipedia.org")){
       return next.handle(request).pipe(

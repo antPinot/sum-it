@@ -3,8 +3,8 @@ import { RouterModule, Routes } from "@angular/router";
 import { AuthPageComponent } from "./auth-page/auth-page.component";
 
 const routes: Routes = [
-    { path: 'login', component: AuthPageComponent },
-    { path: 'register' , component: AuthPageComponent}
+    { path: 'login', title: 'Connexion', component: AuthPageComponent },
+    { path: 'register', title: 'Inscription', component: AuthPageComponent}
   ];
 
 @NgModule({

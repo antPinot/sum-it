@@ -11,6 +11,6 @@ export class AppComponent {
 
   constructor(private utilsService : UtilsService) {}
 
-  public allRoutes = this.utilsService.getAllRoutes()
+  public allRoutes = this.utilsService.getAllRoutesForMenu();
 
 }

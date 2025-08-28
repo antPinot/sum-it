@@ -7,6 +7,8 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
 const routes: Routes = [
   {
     path: 'home',
+    title : 'Accueil',
+    data:{icon : 'home-outline'},
     loadChildren: () =>
       import('./home/home.module').then((m) => m.HomePageModule),
   },
@@ -17,22 +19,29 @@ const routes: Routes = [
   },
   {
     path: 'summitlist',
+    title: 'Liste des sommets',
+    data:{icon : 'triangle-outline'},
     loadChildren: () =>
       import('./summits/summits.module').then((m) => m.SummitsPageModule),
   },
   {
     path: 'auth',
+    data:{icon : 'person-outline'},
     loadChildren: () =>
       import('./auth/auth.module').then((m) => m.AuthModule),
   },
   {
     path: 'profile',
+    title: 'Mon Compte',
+    data:{icon : 'person-outline'},
     loadChildren: () =>
       import('./profile/profile.module').then((m) => m.ProfileModule),
     canActivate: [AuthGuard],
   },
   {
     path: 'favorites',
+    title: 'Favoris',
+    data:{icon : 'heart-outline'},
     loadChildren: () =>
       import('./summits/summits.module').then((m) => m.SummitsPageModule),
     canActivate: [AuthGuard],

@@ -21,6 +21,7 @@ export class FavoriteIconComponent  implements OnInit {
 
   constructor(private toastCtrl:ToastController, private summitService:SummitService, private authService:AuthenticationService) {}
 
+  //Vérifie si l'utilisateur est connecté et affiche le bouton en fonction de la réponse
   ngOnInit() {
     this.isAuthenticated$ = this.authService.userInfo$.pipe(
           map((userInfo) => !!userInfo.username)

@@ -5,10 +5,12 @@ import {
   FormGroup,
   Validators,
 } from '@angular/forms';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { Keyboard } from '@capacitor/keyboard';
 import { Credentials } from 'src/app/models/ICredentials';
 import { AuthenticationService } from 'src/app/services/auth/authentication.service';
+import { TitleService } from 'src/app/services/title/title.service';
 
 @Component({
   selector: 'app-auth-page',
@@ -19,9 +21,10 @@ export class AuthPageComponent implements OnInit {
   private static readonly MARGIN_DEFAULT: string = '60% 5%';
   private static readonly MARGIN_KEYBOARD: string = '20% 5%';
 
-  margin: string = AuthPageComponent.MARGIN_DEFAULT;
+  /**Titre de la page */
+  protected title!: string;
 
-  title: string = 'Connexion';
+  margin: string = AuthPageComponent.MARGIN_DEFAULT;
 
   isLogin!: boolean;
 
@@ -32,7 +35,8 @@ export class AuthPageComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthenticationService,
-    private router: Router
+    private router: Router,
+    protected titleService:TitleService
   ) {}
 
   ngOnInit() {
@@ -47,7 +51,7 @@ export class AuthPageComponent implements OnInit {
         new FormControl(null, [Validators.required, Validators.email])
       );
       //A refactorer avec une méthode util
-      this.title = 'Inscription ';
+      // this.titleService.setTitle('Inscription')
     }
     //On pousse le card de connexion vers le haut à l'affichage du clavier
     Keyboard.addListener(

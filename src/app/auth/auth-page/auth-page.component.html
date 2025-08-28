@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
     <ion-toolbar>
       <ion-menu-button slot="start"></ion-menu-button>
-      <ion-title>{{title}}</ion-title>
+      <ion-title>{{titleService.currentTitle$ | async }}</ion-title>
     </ion-toolbar>
 </ion-header>
 
@@ -17,7 +17,7 @@
                             <ion-input-password-toggle slot="end"></ion-input-password-toggle>
                         </ion-input>
                         <div class="button-container">
-                            <ion-button shape="round" (click)="onSubmitForm()" color="warning">{{title}}</ion-button>
+                            <ion-button shape="round" (click)="onSubmitForm()" color="warning">{{titleService.currentTitle$ | async }}</ion-button>
                         </div>
                         <div class="button-container" *ngIf="isLogin">
                             <ion-button shape="round" routerLink="/auth/register" color="warning-shade">Inscription</ion-button>
